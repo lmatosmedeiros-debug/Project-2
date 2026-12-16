@@ -194,3 +194,60 @@ body {
     transition: none;
   }
 }
+
+.logo:focus-visible,
+.burger-label:focus-visible,
+.nav-list a:focus-visible {
+  outline: 3px solid var(--bleu);
+  outline-offset: 4px;
+}
+
+@media (min-width: 768px) {
+  .header {
+    align-items: center;
+    padding-right: 32px;
+  }
+
+  .burger-label {
+    display: none;
+  }
+
+  .nav {
+    position: static;
+    width: auto;
+    max-height: none;
+    overflow: visible;
+    background-color: transparent;
+    padding: 0;
+  }
+
+  .menu-checkbox:checked ~ .nav {
+    max-height: none;
+    padding: 0;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .nav-list a:not(.btn) {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--noir);
+  }
+
+  .nav-list a[aria-current="page"] {
+    color: var(--noir);
+    font-weight: 900;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .nav-list .btn {
+    background-color: var(--noir);
+    color: var(--blanc);
+    padding: 12px 24px;
+  }
+}
