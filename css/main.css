@@ -95,3 +95,102 @@ body {
   background-color: var(--jaune);
   color: var(--noir);
 }
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  background-color: var(--blanc);
+  position: relative;
+  z-index: 100;
+}
+
+.logo {
+  background-color: var(--jaune);
+  color: var(--noir);
+  font-family: "Figtree", sans-serif;
+  font-weight: 900;
+  font-size: 16px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+}
+
+.menu-checkbox {
+  display: none;
+}
+
+.burger-label {
+  background-color: var(--noir);
+  width: 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.burger-label span {
+  display: block;
+  width: 24px;
+  height: 4px;
+  background-color: var(--blanc);
+}
+
+.nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: var(--noir);
+  padding: 0 32px;
+  max-height: 0;
+  overflow: hidden;
+  transition:
+    max-height 0.3s ease,
+    padding 0.3s ease;
+}
+
+.menu-checkbox:checked ~ .nav {
+  max-height: 300px;
+  padding: 40px 32px 48px 32px;
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.nav-list a:not(.btn) {
+  font-family: "Figtree", sans-serif;
+  font-weight: 900;
+  font-size: 24px;
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: 2px;
+  color: var(--blanc);
+}
+
+.nav-list a[aria-current="page"] {
+  color: var(--jaune);
+}
+
+.nav-list .btn {
+  background-color: var(--jaune);
+  color: var(--noir);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav {
+    transition: none;
+  }
+}
